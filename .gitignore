@@ -1,0 +1,40 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+.idea
+
+# Secrets
+config.yaml
+*.session
+pipeline.py
+requirements.txt
+
+# Generated results
+results_*.txt
+drafts/
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Package build files
+telegram_parser.egg-info/
+dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# broken
+utils.py
+config.py
