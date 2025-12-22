@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
-from telethon import TelegramClient  # Вы забыли закоммитить этот файл?
+from telethon import TelegramClient
 
 
 class TelegramScrapper:
