@@ -1,3 +1,5 @@
+# Не везде есть докстринги либо они неполные
+
 import re
 import time
 from datetime import datetime, timezone
@@ -59,7 +61,7 @@ class TelegramScrapper:
         """Извлекает username из ссылки."""
         return url.rstrip('/').split('/')[-1]
 
-    def _extract_erids(self, text: str) -> list:
+    def _extract_erids(self, text: str) -> list:  # Method '_extract_erids' may be 'static'
         """Ищет erid=... с поддержкой URL-кодирования."""
         if not text:
             return []
