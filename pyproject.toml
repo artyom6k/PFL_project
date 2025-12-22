@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+# Раз вы предлагаете установку зависимостей через поетри, то зачем вам другой инструмент для сборки павета? Poetry является и сборщиком в том числе
+requires = ["setuptools>=61.0"]  # Все версии нужно строго фиксировать
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ScrapperForCW"
-version = "0.1.0"
+version = "0.1.0"  # Начинайте с 1.0.0
 description = "Парсер Telegram-каналов для поиска erid-меток"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.8"  # Все версии нужно строго фиксировать, например "==3.8.*" - Кстати, почему такой старый питон?
 license = { text = "MIT" }
 authors = [
     { name = "Артём Кривцов", email = "aakrivtsov@edu.hse.ru" }
@@ -18,7 +19,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-dependencies = [
+dependencies = [  # Все версии нужно строго фиксировать
     "telethon",
     "PyYAML"
 ]
@@ -28,3 +29,7 @@ parse-telegram = "src.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+# Не совсем верно. `src` - это изоляция основного кода от тестов / побочных инструментов.
+# Вы должны были добавить в src модуль (папка с `__init__.py`), и его как раз и собирать в пакет. Этот модуль у вас назывался бы `ScrapperForCW`
+
+# Почему вы решили не использовать линтеры и форматтеры?
